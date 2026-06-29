@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinMatcha - Premium Matcha Delight</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for headers, Inter for UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&family=Playfair+Display:ital,wght=0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --matcha-dark: #69ec35;
+            --matcha-medium: #41ac1d;
+            --matcha-light: #8FA882;
+            --matcha-pale: #DCE5D8;
+            --cream-light: #FBF9F4;
+            --cream-dark: #EFECE3;
+            --gold: #C5A059;
+            --gold-light: #E8D5B5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream-light);
+            color: var(--matcha-dark);
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--matcha-light);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--matcha-medium);
+        }
+
+        /* Golden glow button hover effects */
+        .btn-gold-hover:hover {
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Cart Badge Pulse */
+        @keyframes pulse-gold {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .pulse-badge {
+            animation: pulse-gold 2s infinite;
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        matcha: {
+                            dark: '#2C3E25',
+                            medium: '#4C6444',
+                            light: '#8FA882',
+                            pale: '#DCE5D8',
+                        },
+                        cream: {
+                            light: '#FBF9F4',
+                            dark: '#EFECE3',
+                        },
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#E8D5B5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Floating Navbar -->
+    <nav class="sticky top-0 z-50 bg-cream-light/90 backdrop-blur-md border-b border-matcha-pale shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl font-serif font-bold tracking-wider text-matcha-dark flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-matcha-light animate-pulse"></i>
+                        Lin<span class="text-gold">Matcha</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 font-medium">
+                    <a href="#home" class="text-matcha-dark hover:text-gold transition-colors duration-300">Beranda</a>
+                    <a href="#recommendation" class="text-matcha-dark hover:text-gold transition-colors duration-300">Rekomendasi</a>
+                    <a href="#catalog" class="text-matcha-dark hover:text-gold transition-colors duration-300">Katalog Produk</a>
+                    <a href="#order" class="text-matcha-dark hover:text-gold transition-colors duration-300">Pesan Sekarang</a>
+                    <a href="#about" class="text-matcha-dark hover:text-gold transition-colors duration-300">Tentang Kami</a>
+                </div>
+
+                <!-- Icons Panel -->
+                <div class="flex items-center space-x-4">
+                    <!-- Cart Button Trigger -->
+                    <button onclick="toggleCart()" class="relative p-2 text-matcha-dark hover:text-gold transition-colors duration-300 focus:outline-none" title="Buka Keranjang">
+                        <i class="fa-solid fa-shopping-bag text-2xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-gold text-cream-light text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center pulse-badge">0</span>
+                    </button>
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-matcha-dark hover:text-gold transition-colors duration-300">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-dark px-4 pt-2 pb-6 space-y-3 shadow-lg border-t border-matcha-pale">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-matcha-dark hover:bg-matcha-pale/50 hover:text-matcha-dark transition-all">Beranda</a>
+            <a href="#recommendation" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-matcha-dark hover:bg-matcha-pale/50 hover:text-matcha-dark transition-all">Rekomendasi</a>
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-matcha-dark hover:bg-matcha-pale/50 hover:text-matcha-dark transition-all">Katalog Produk</a>
+            <a href="#order" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-matcha-dark hover:bg-matcha-pale/50 hover:text-matcha-dark transition-all">Pesan Sekarang</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-matcha-dark hover:bg-matcha-pale/50 hover:text-matcha-dark transition-all">Tentang Kami</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-cream-light to-cream-dark py-12">
+        <div class="absolute inset-0 z-0 opacity-15">
+            <!-- Subtle matcha/leaf vector representation -->
+            <div class="absolute top-20 left-10 text-9xl text-matcha-light rotate-12"><i class="fa-solid fa-leaf"></i></div>
+            <div class="absolute bottom-10 right-10 text-9xl text-matcha-light -rotate-45"><i class="fa-solid fa-seedling"></i></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Area -->
+                <div class="space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-matcha-pale/60 px-4 py-1.5 rounded-full border border-matcha-light/40">
+                        <span class="text-gold font-bold text-xs tracking-wider uppercase"><i class="fa-solid fa-star mr-1"></i> 100% Autentik Kyoto Matcha</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-matcha-dark leading-tight">
+                        Sensasi Kelezatan <br>
+                        <span class="text-matcha-medium italic">Premium Matcha</span> <br>
+                        Sentuhan <span class="text-gold relative">Emas Mewah<span class="absolute bottom-1 left-0 w-full h-[6px] bg-gold/20 -z-10"></span></span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-matcha-dark/80 max-w-xl mx-auto lg:mx-0">
+                        Dibuat secara teliti dari bubuk matcha organik impor Uji, Kyoto. Menghasilkan kombinasi rasa autentik, manis krim yang pas, dan tanpa batasan jumlah pesanan untuk momen terbaik Anda.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                        <a href="#catalog" class="btn-gold-hover inline-flex items-center justify-center bg-matcha-medium hover:bg-matcha-dark text-cream-light font-semibold px-8 py-3.5 rounded-full shadow-lg transition-all duration-300">
+                            Jelajahi Menu <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                        <a href="#order" class="btn-gold-hover inline-flex items-center justify-center bg-transparent border-2 border-gold hover:bg-gold hover:text-cream-light text-gold font-semibold px-8 py-3.5 rounded-full transition-all duration-300">
+                            Pesan Sekarang <i class="fa-solid fa-paper-plane ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image Showcase Area -->
+                <div class="relative flex justify-center items-center">
+                    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-matcha-pale to-gold-light opacity-60 blur-2xl -z-10 animate-pulse"></div>
+                    
+                    <!-- Premium Glass Hero Card -->
+                    <div class="relative max-w-sm sm:max-w-md bg-cream-light/60 backdrop-blur-md rounded-3xl p-6 border border-white/60 shadow-2xl animate-float">
+                        <img id="hero-img" src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600" 
+                             alt="Premium Matcha Latte" 
+                             class="rounded-2xl w-full h-64 sm:h-80 object-cover shadow-inner hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/600x400/8FA882/FBF9F4?text=Premium+Matcha'">
+                        
+                        <!-- Mini Badges -->
+                        <div class="absolute -top-4 -right-4 bg-gold text-cream-light font-bold text-sm px-4 py-2 rounded-full shadow-lg rotate-12">
+                            Pilihan Terbaik!
+                        </div>
+                        <div class="absolute -bottom-2 -left-2 bg-matcha-dark text-cream-light text-xs font-semibold px-3 py-1.5 rounded-lg shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-medal text-gold"></i>
+                            Menu Signature
+                        </div>
+                        
+                        <!-- Hero Card Info -->
+                        <div class="mt-4 pt-2 border-t border-matcha-pale flex justify-between items-center">
+                            <div>
+                                <h3 class="font-serif font-bold text-lg text-matcha-dark">Uji Matcha Latte Classic</h3>
+                                <p class="text-xs text-matcha-light font-semibold">Ice / Hot Espresso Fusion</p>
+                            </div>
+                            <span class="text-gold font-bold text-lg">Rp 28.000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Choice / Recommendation Section -->
+    <section id="recommendation" class="py-20 bg-cream-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold font-bold tracking-widest text-sm uppercase">Selected Just For You</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-matcha-dark mt-2">Rekomendasi Terbaik Minggu Ini</h2>
+                <div class="w-24 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+                <p class="text-matcha-dark/70 mt-4 text-sm sm:text-base">Kurasi produk premium terfavorit pilihan para matcha-lovers yang wajib Anda coba sekarang juga.</p>
+            </div>
+
+            <!-- Recommendation Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Rec Card 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-matcha-pale shadow-md hover:shadow-2xl transition-all duration-300 group">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600" 
+                             alt="Matcha Latte" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-gold text-cream-light text-xs font-bold px-3 py-1 rounded-full shadow-md uppercase">Terlaris</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-xl text-matcha-dark">Classic Uji Matcha Latte</h3>
+                        <p class="text-matcha-dark/70 text-sm mt-2 line-clamp-2">Perpaduan sempurna bubuk matcha Uji organik dengan susu segar creamy, memberikan cita rasa autentik khas Kyoto.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-cream-dark">
+                            <span class="text-gold font-bold text-lg">Rp 28.000</span>
+                            <button onclick="addToCart(1, 'Classic Uji Matcha Latte', 28000, 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600')" 
+                                    class="bg-matcha-medium hover:bg-gold text-cream-light px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rec Card 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-matcha-pale shadow-md hover:shadow-2xl transition-all duration-300 group">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600" 
+                             alt="Matcha Cake" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-matcha-dark text-cream-light text-xs font-bold px-3 py-1 rounded-full shadow-md uppercase">Premium Dessert</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-xl text-matcha-dark">Matcha Mille Crepe Cake</h3>
+                        <p class="text-matcha-dark/70 text-sm mt-2 line-clamp-2">Puluhan lapisan tipis crepe lembut dengan isian krim matcha eksklusif serta taburan bubuk matcha murni di atasnya.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-cream-dark">
+                            <span class="text-gold font-bold text-lg">Rp 38.000</span>
+                            <button onclick="addToCart(2, 'Matcha Mille Crepe Cake', 38000, 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600')" 
+                                    class="bg-matcha-medium hover:bg-gold text-cream-light px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rec Card 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-matcha-pale shadow-md hover:shadow-2xl transition-all duration-300 group">
+                    <div class="relative overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1472555960005-8522f146bb6c?auto=format&fit=crop&q=80&w=600" 
+                             alt="Matcha Ice Cream" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-gold text-cream-light text-xs font-bold px-3 py-1 rounded-full shadow-md uppercase">Rekomendasi Utama</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif font-bold text-xl text-matcha-dark">Signature Matcha Ice Cream</h3>
+                        <p class="text-matcha-dark/70 text-sm mt-2 line-clamp-2">Gelato matcha premium bertekstur selembut sutra dengan sentuhan rasa pahit manis matcha yang seimbang.</p>
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-cream-dark">
+                            <span class="text-gold font-bold text-lg">Rp 25.000</span>
+                            <button onclick="addToCart(4, 'Signature Matcha Ice Cream', 25000, 'https://images.unsplash.com/photo-1472555960005-8522f146bb6c?auto=format&fit=crop&q=80&w=600')" 
+                                    class="bg-matcha-medium hover:bg-gold text-cream-light px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="py-20 bg-cream-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold font-bold tracking-widest text-sm uppercase">Our Collection</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-matcha-dark mt-2">Katalog Lengkap LinMatcha</h2>
+                <div class="w-24 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+                <p class="text-matcha-dark/70 mt-4 text-sm sm:text-base">Temukan harmoni rasa dari pilihan minuman segar dan makanan penutup berkualitas tinggi racikan koki terbaik kami.</p>
+            </div>
+
+            <!-- Filter Categories Menu -->
+            <div class="flex justify-center space-x-4 mb-12">
+                <button onclick="filterCatalog('all')" id="btn-cat-all" class="px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 bg-matcha-medium text-cream-light shadow-md">Semua Menu</button>
+                <button onclick="filterCatalog('drinks')" id="btn-cat-drinks" class="px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 bg-white text-matcha-dark hover:bg-matcha-pale">Minuman</button>
+                <button onclick="filterCatalog('foods')" id="btn-cat-foods" class="px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 bg-white text-matcha-dark hover:bg-matcha-pale">Makanan / Dessert</button>
+            </div>
+
+            <!-- Catalog Products Grid (6 Items) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="catalog-grid">
+                
+                <!-- Product 1: Drinks -->
+                <div class="catalog-item drinks bg-white rounded-2xl overflow-hidden border border-matcha-pale shadow hover:shadow-xl transition duration-300">
+                    <div class="relative overflow-hidden h-60">
+                        <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600" alt="Classic Matcha Latte" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-matcha-pale text-matcha-dark font-semibold text-xs px-2.5 py-1 rounded-md">Minuman</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-serif font-bold text-lg text-matcha-dark">Classic Uji Matcha Latte</h3>
+                        <p class="text-matcha-dark/70 text-xs mt-1.5 h-10 overflow-hidden line-clamp-2">Perpaduan premium matcha Kyoto dan susu murni berkualitas tinggi.</p>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-cream-dark">
+                            <span class="text-gold font-bold">Rp 28.000</span>
+                            <button onclick="addToCart(1, 'Classic Uji Matcha Latte', 28000, 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=600')" class="bg-matcha-medium hover:bg-gold text-cream-light px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                                <i class="fa-solid fa-cart-plus mr-1"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Foods -->
+                <div class="catalog-item foods bg-white rounded-2xl overflow-hidden border border-matcha-pale shadow hover:shadow-xl transition duration-300">
+                    <div class="relative overflow-hidden h-60">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600" alt="Matcha Crepe Cake" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-matcha-pale text-matcha-dark font-semibold text-xs px-2.5 py-1 rounded-md">Dessert</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-serif font-bold text-lg text-matcha-dark">Matcha Mille Crepe Cake</h3>
+                        <p class="text-matcha-dark/70 text-xs mt-1.5 h-10 overflow-hidden line-clamp-2">Kue lapis crepe lembut dengan balutan krim matcha organik.</p>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-cream-dark">
+                            <span class="text-gold font-bold">Rp 38.000</span>
+                            <button onclick="addToCart(2, 'Matcha Mille Crepe Cake', 38000, 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600')" class="bg-matcha-medium hover:bg-gold text-cream-light px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                                <i class="fa-solid fa-cart-plus mr-1"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Drinks -->
+                <div class="catalog-item drinks bg-white rounded-2xl overflow-hidden border border-matcha-pale shadow hover:shadow-xl transition duration-300">
+                    <div class="relative overflow-hidden h-60">
+                        <img src="https://images.unsplash.com/photo-1513530534585-c7b1394c6d51?auto=format&fit=crop&q=80&w=600" alt="Iced Dalgona Matcha" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-matcha-pale text-matcha-dark font-semibold text-xs px-2.5 py-1 rounded-md">Minuman</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-serif font-bold text-lg text-matcha-dark">Iced Dalgona Matcha Float</h3>
+                        <p class="text-matcha-dark/70 text-xs mt-1.5 h-10 overflow-hidden line-clamp-2">Minuman segar dilapisi busa matcha yang tebal dengan topping es krim vanila.</p>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-cream-dark">
+                            <span class="text-gold font-bold">Rp 32.000</span>
+                            <button onclick="addToCart(3, 'Iced Dalgona Matcha Float', 32000, 'https://images.unsplash.com/photo-1513530534585-c7b1394c6d51?auto=format&fit=crop&q=80&w=600')" class="bg-matcha-medium hover:bg-gold text-cream-light px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                                <i class="fa-solid fa-cart-plus mr-1"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Foods -->
+                <div class="catalog-item foods bg-white rounded-2xl overflow-hidden border border-matcha-pale shadow hover:shadow-xl transition duration-300">
+                    <div class="relative overflow-hidden h-60">
+                        <img src="https://images.unsplash.com/photo-1472555960005-8522f146bb6c?auto=format&fit=crop&q=80&w=600" alt="Signature Gelato" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-matcha-pale text-matcha-dark font-semibold text-xs px-2.5 py-1 rounded-md">Dessert</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-serif font-bold text-lg text-matcha-dark">Signature Matcha Ice Cream</h3>
+                        <p class="text-matcha-dark/70 text-xs mt-1.5 h-10 overflow-hidden line-clamp-2">Gelato matcha premium bertekstur super lembut yang menyegarkan.</p>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-cream-dark">
+                            <span class="text-gold font-bold">Rp 25.000</span>
+                            <button onclick="addToCart(4, 'Signature Matcha Ice Cream', 25000, 'https://images.unsplash.com/photo-1472555960005-8522f146bb6c?auto=format&fit=crop&q=80&w=600')" class="bg-matcha-medium hover:bg-gold text-cream-light px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                                <i class="fa-solid fa-cart-plus mr-1"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5: Foods -->
+                <div class="catalog-item foods bg-white rounded-2xl overflow-hidden border border-matcha-pale shadow hover:shadow-xl transition duration-300">
+                    <div class="relative overflow-hidden h-60">
+                        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80&w=600" alt="Matcha Mochi Wagashi" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-matcha-pale text-matcha-dark font-semibold text-xs px-2.5 py-1 rounded-md">Dessert</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-serif font-bold text-lg text-matcha-dark">Artisanal Matcha Mochi</h3>
+                        <p class="text-matcha-dark/70 text-xs mt-1.5 h-10 overflow-hidden line-clamp-2">Mochi khas Jepang kenyal dengan pasta kacang merah premium beraroma matcha.</p>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-cream-dark">
+                            <span class="text-gold font-bold">Rp 22.000</span>
+                            <button onclick="addToCart(5, 'Artisanal Matcha Mochi', 22000, 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80&w=600')" class="bg-matcha-medium hover:bg-gold text-cream-light px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                                <i class="fa-solid fa-cart-plus mr-1"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6: Foods -->
+                <div class="catalog-item foods bg-white rounded-2xl overflow-hidden border border-matcha-pale shadow hover:shadow-xl transition duration-300">
+                    <div class="relative overflow-hidden h-60">
+                        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=80&w=600" alt="Matcha White Chocolate Cookies" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-matcha-pale text-matcha-dark font-semibold text-xs px-2.5 py-1 rounded-md">Dessert</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-serif font-bold text-lg text-matcha-dark">Matcha Choco Cookies</h3>
+                        <p class="text-matcha-dark/70 text-xs mt-1.5 h-10 overflow-hidden line-clamp-2">Kue kering renyah di luar dengan rasa matcha dan cokelat putih gurih.</p>
+                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-cream-dark">
+                            <span class="text-gold font-bold">Rp 18.000</span>
+                            <button onclick="addToCart(6, 'Matcha Choco Cookies', 18000, 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&q=80&w=600')" class="bg-matcha-medium hover:bg-gold text-cream-light px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                                <i class="fa-solid fa-cart-plus mr-1"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide-Out Cart Sidebar Drawer -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-500 ease-in-out border-l border-matcha-pale flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-matcha-pale flex justify-between items-center bg-cream-light">
+            <h3 class="text-xl font-serif font-bold text-matcha-dark flex items-center gap-2">
+                <i class="fa-solid fa-shopping-basket text-gold"></i> Keranjang Pesanan
+            </h3>
+            <button onclick="toggleCart()" class="p-2 text-matcha-dark hover:text-gold transition-colors" title="Tutup Keranjang">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Banner Info: No Limit Ordering -->
+        <div class="px-6 py-2.5 bg-gold/10 border-b border-gold/20 flex items-center gap-2 text-xs text-matcha-dark">
+            <i class="fa-solid fa-circle-check text-gold"></i>
+            <span><strong>Tanpa Batas Pemesanan!</strong> Silakan sesuaikan jumlah produk sesuka Anda.</span>
+        </div>
+
+        <!-- Drawer Content (List of items) -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dynamic elements go here. Default state is Empty -->
+            <div class="text-center py-20 text-matcha-dark/50" id="empty-cart-message">
+                <i class="fa-solid fa-basket-shopping text-6xl text-matcha-pale mb-4"></i>
+                <p class="font-semibold">Keranjang Belanja Anda Kosong</p>
+                <p class="text-sm mt-1">Tambahkan menu dari rekomendasi atau katalog.</p>
+            </div>
+        </div>
+
+        <!-- Drawer Footer with Total -->
+        <div class="p-6 border-t border-matcha-pale bg-cream-light space-y-4">
+            <div class="flex justify-between items-center font-bold text-matcha-dark">
+                <span>Total Estimasi:</span>
+                <span id="cart-total-price" class="text-xl text-gold">Rp 0</span>
+            </div>
+            <button onclick="checkoutToForm()" class="w-full btn-gold-hover bg-matcha-medium hover:bg-matcha-dark text-cream-light font-bold py-3 px-6 rounded-xl transition duration-300 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-file-invoice-dollar"></i> Isi Formulir Pesanan
+            </button>
+            <p class="text-center text-xs text-matcha-dark/60">Setelah menekan tombol diatas, data pesanan akan disinkronisasikan ke formulir pesanan di bawah.</p>
+        </div>
+    </div>
+    
+    <!-- Cart Backdrop overlay -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-black/40 z-45 hidden transition-opacity"></div>
+
+    <!-- Order Form Section -->
+    <section id="order" class="py-20 bg-cream-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl border border-matcha-pale shadow-2xl overflow-hidden">
+                <div class="bg-gradient-to-r from-matcha-dark to-matcha-medium p-8 text-center relative text-cream-light">
+                    <!-- Elegant visual highlights -->
+                    <div class="absolute top-2 right-4 text-6xl text-white/5"><i class="fa-solid fa-seedling"></i></div>
+                    <h2 class="text-3xl font-serif font-bold text-cream-light">Formulir Pemesanan</h2>
+                    <p class="text-xs sm:text-sm text-gold-light mt-2">Pesanan Anda akan dikirim langsung kepada admin melalui pesan WhatsApp otomatis.</p>
+                </div>
+
+                <form id="whatsapp-order-form" onsubmit="submitForm(event)" class="p-8 space-y-6">
+                    <!-- Form Notification / Helper -->
+                    <div id="order-notice" class="bg-matcha-pale/30 border border-matcha-light/30 rounded-xl p-4 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-matcha-medium mt-0.5"></i>
+                        <p class="text-xs text-matcha-dark/80 font-medium">Bebas memesan berapapun kuantitas yang Anda butuhkan tanpa batasan pemesanan minimal/maksimal.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName" class="block text-sm font-semibold text-matcha-dark mb-1.5"><i class="fa-solid fa-user text-gold text-xs mr-1"></i> Nama Lengkap <span class="text-red-500">*</span></label>
+                            <input type="text" id="fullName" required placeholder="Contoh: Linda Septiani" class="w-full px-4 py-3 rounded-xl border border-matcha-pale bg-cream-light/40 focus:outline-none focus:ring-2 focus:ring-matcha-light focus:border-transparent transition">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phoneNumber" class="block text-sm font-semibold text-matcha-dark mb-1.5"><i class="fa-solid fa-phone text-gold text-xs mr-1"></i> Nomor Handphone / WA <span class="text-red-500">*</span></label>
+                            <input type="tel" id="phoneNumber" required placeholder="Contoh: 0856xxxxxx" class="w-full px-4 py-3 rounded-xl border border-matcha-pale bg-cream-light/40 focus:outline-none focus:ring-2 focus:ring-matcha-light focus:border-transparent transition">
+                        </div>
+
+                        <!-- Instagram Username -->
+                        <div>
+                            <label for="igUsername" class="block text-sm font-semibold text-matcha-dark mb-1.5"><i class="fa-brands fa-instagram text-gold mr-1"></i> Username Instagram <span class="text-red-500">*</span></label>
+                            <input type="text" id="igUsername" required placeholder="Contoh: linda08.06" class="w-full px-4 py-3 rounded-xl border border-matcha-pale bg-cream-light/40 focus:outline-none focus:ring-2 focus:ring-matcha-light focus:border-transparent transition">
+                        </div>
+
+                        <!-- Delivery Method selection -->
+                        <div>
+                            <label for="deliveryMethod" class="block text-sm font-semibold text-matcha-dark mb-1.5"><i class="fa-solid fa-truck text-gold text-xs mr-1"></i> Metode Pengiriman <span class="text-red-500">*</span></label>
+                            <select id="deliveryMethod" required onchange="handleDeliveryChange()" class="w-full px-4 py-3 rounded-xl border border-matcha-pale bg-cream-light/40 focus:outline-none focus:ring-2 focus:ring-matcha-light focus:border-transparent transition">
+                                <option value="delivery">Kirim ke Alamat (Delivery)</option>
+                                <option value="take">Ambil Sendiri di Toko (Take the Product)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Complete Address (Only required/shown for Delivery) -->
+                    <div id="address-block">
+                        <label for="address" class="block text-sm font-semibold text-matcha-dark mb-1.5"><i class="fa-solid fa-map-location-dot text-gold text-xs mr-1"></i> Alamat Pengiriman Lengkap <span class="text-red-500">*</span></label>
+                        <textarea id="address" rows="3" placeholder="Tuliskan alamat pengiriman detail Anda (Nama jalan, RT/RW, Kecamatan, dsb)..." class="w-full px-4 py-3 rounded-xl border border-matcha-pale bg-cream-light/40 focus:outline-none focus:ring-2 focus:ring-matcha-light focus:border-transparent transition"></textarea>
+                    </div>
+
+                    <!-- Dynamic Selected Product Area -->
+                    <div class="bg-cream-dark/55 rounded-2xl p-6 border border-matcha-pale">
+                        <h4 class="font-serif font-bold text-lg text-matcha-dark mb-4 flex items-center justify-between">
+                            <span><i class="fa-solid fa-shopping-bag text-gold text-sm mr-1.5"></i> Produk yang Dipesan</span>
+                            <span class="text-xs bg-matcha-medium text-cream-light px-2.5 py-1 rounded" id="cart-item-count-badge">0 Item Terpilih</span>
+                        </h4>
+                        
+                        <!-- Mini dynamic layout containing parsed cart text -->
+                        <div id="parsed-cart-items" class="space-y-3 mb-4">
+                            <p class="text-sm text-matcha-dark/70 italic">Belum ada menu yang dipilih dari keranjang. Silakan isi daftar pesanan secara manual di bawah ini jika diinginkan.</p>
+                        </div>
+
+                        <!-- Manual fallback textarea if they don't use the cart -->
+                        <div>
+                            <label for="manualProducts" class="block text-xs font-semibold text-matcha-dark/80 mb-1">Catatan Tambahan Pesanan (Opsional / Manual)</label>
+                            <textarea id="manualProducts" rows="2" placeholder="Tuliskan catatan khusus atau produk tambahan di sini (misal: Kurang manis, tanpa es batu)..." class="w-full px-3 py-2 rounded-xl border border-matcha-pale bg-white text-sm focus:outline-none focus:ring-1 focus:ring-matcha-light"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Payment Method -->
+                        <div>
+                            <label for="paymentMethod" class="block text-sm font-semibold text-matcha-dark mb-1.5"><i class="fa-solid fa-wallet text-gold text-xs mr-1"></i> Metode Pembayaran <span class="text-red-500">*</span></label>
+                            <select id="paymentMethod" required class="w-full px-4 py-3 rounded-xl border border-matcha-pale bg-cream-light/40 focus:outline-none focus:ring-2 focus:ring-matcha-light focus:border-transparent transition">
+                                <option value="QRIS">QRIS Instan</option>
+                                <option value="Transfer Bank BNI">Transfer Bank BNI</option>
+                                <option value="Transfer Bank BRI">Transfer Bank BRI</option>
+                                <option value="Transfer Bank BCA">Transfer Bank BCA</option>
+                                <option value="E-Wallet DANA">E-Wallet DANA</option>
+                                <option value="Cash">Cash (Bayar Langsung)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Info Box -->
+                        <div class="flex items-center">
+                            <div class="p-4 bg-gold-light/20 rounded-xl border border-gold/20 flex gap-3 text-xs text-matcha-dark">
+                                <i class="fa-solid fa-shield-halved text-gold text-lg"></i>
+                                <span>Informasi transaksi aman. Transaksi Anda akan diverifikasi langsung oleh owner <strong>Linda</strong> melalui pesan instan WhatsApp.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4">
+                        <button type="submit" class="w-full btn-gold-hover bg-matcha-medium hover:bg-matcha-dark text-cream-light font-bold py-4 px-8 rounded-xl shadow-lg transition duration-300 flex items-center justify-center gap-3 text-lg">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i> Kirim Pesanan via WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section with owner details, location, social links -->
+    <footer id="about" class="bg-matcha-dark text-cream-light pt-16 pb-8 border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Brand & Address Details -->
+                <div class="space-y-4">
+                    <span class="text-3xl font-serif font-bold tracking-wider text-cream-light flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-gold animate-pulse"></i>
+                        Lin<span class="text-gold">Matcha</span>
+                    </span>
+                    <p class="text-sm text-cream-light/70 leading-relaxed">
+                        Menghadirkan kelezatan autentik Kyoto Matcha dengan pengolahan profesional yang higienis serta sentuhan penuh cinta dari pemilik.
+                    </p>
+                    <div class="space-y-2 pt-2">
+                        <p class="text-sm flex items-start gap-3">
+                            <i class="fa-solid fa-map-location-dot text-gold mt-1"></i>
+                            <span class="text-cream-light/80">
+                                <strong>Alamat Perusahaan:</strong><br>
+                                Jl. Cipedes Hegar No.50, Bandung, Indonesia
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Owner Information Links -->
+                <div class="space-y-4">
+                    <h4 class="font-serif font-bold text-xl text-gold border-b border-matcha-light/40 pb-2">Informasi Pemilik</h4>
+                    <div class="space-y-3">
+                        <p class="text-sm flex items-center gap-3">
+                            <i class="fa-solid fa-user-tie text-gold text-base"></i>
+                            <span class="text-cream-light/80">Owner: <strong class="text-cream-light font-medium">Linda</strong></span>
+                        </p>
+                        <a href="mailto:lindaiduy@gmail.com" class="text-sm flex items-center gap-3 hover:text-gold transition">
+                            <i class="fa-solid fa-envelope text-gold text-base"></i>
+                            <span class="text-cream-light/80">lindaiduy@gmail.com</span>
+                        </a>
+                        <a href="https://wa.me/6285603946912" target="_blank" class="text-sm flex items-center gap-3 hover:text-gold transition">
+                            <i class="fa-solid fa-phone text-gold text-base"></i>
+                            <span class="text-cream-light/80">0856 0394 6912</span>
+                        </a>
+                        <a href="https://instagram.com/linda08.06" target="_blank" class="text-sm flex items-center gap-3 hover:text-gold transition">
+                            <i class="fa-brands fa-instagram text-gold text-base"></i>
+                            <span class="text-cream-light/80">Instagram: @linda08.06</span>
+                        </a>
+                        <a href="https://tiktok.com/@ndaaaa0886" target="_blank" class="text-sm flex items-center gap-3 hover:text-gold transition">
+                            <i class="fa-brands fa-tiktok text-gold text-base"></i>
+                            <span class="text-cream-light/80">TikTok: @ndaaaa0886</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Social Media Platforms -->
+                <div class="space-y-4">
+                    <h4 class="font-serif font-bold text-xl text-gold border-b border-matcha-light/40 pb-2">Ikuti Media Sosial</h4>
+                    <p class="text-sm text-cream-light/70">
+                        Pantau terus penawaran eksklusif, diskon, dan perilisan menu matcha musiman terbaru kami.
+                    </p>
+                    <div class="flex space-x-4 pt-2">
+                        <!-- Instagram Link -->
+                        <a href="https://instagram.com/linda08.06" target="_blank" class="w-12 h-12 rounded-full bg-matcha-medium hover:bg-gold hover:-translate-y-1 transition-all duration-300 flex items-center justify-center text-xl text-cream-light shadow-md" title="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <!-- TikTok Link -->
+                        <a href="https://tiktok.com/@ndaaaa0886" target="_blank" class="w-12 h-12 rounded-full bg-matcha-medium hover:bg-gold hover:-translate-y-1 transition-all duration-300 flex items-center justify-center text-xl text-cream-light shadow-md" title="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <!-- WhatsApp Link Direct -->
+                        <a href="https://wa.me/6285603946912" target="_blank" class="w-12 h-12 rounded-full bg-matcha-medium hover:bg-gold hover:-translate-y-1 transition-all duration-300 flex items-center justify-center text-xl text-cream-light shadow-md" title="WhatsApp Customer Service">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="border-matcha-medium my-8">
+
+            <!-- Copyright and Legal info -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cream-light/60">
+                <p>&copy; 2026 LinMatcha. Hak Cipta Dilindungi. Dibuat dengan cinta untuk pecinta Matcha.</p>
+                <div class="flex space-x-4">
+                    <span>Jl. Cipedes Hegar No.50</span>
+                    <span>&bull;</span>
+                    <span>Bandung, Jawa Barat</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State variables
+        let cart = [];
+        const waAdminPhone = "6285603946912"; // International format without "+" or leading "0"
+
+        // Window Load triggers setup
+        window.onload = function() {
+            // Set input phone default placeholders
+            document.getElementById('phoneNumber').value = "";
+            renderCart();
+            handleDeliveryChange();
+        }
+
+        // Toggle Mobile Menu Drawer
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        // Catalog Categories Filtering Function
+        function filterCatalog(category) {
+            const items = document.querySelectorAll('.catalog-item');
+            
+            // Highlight Selected Buttons
+            const buttons = ['all', 'drinks', 'foods'];
+            buttons.forEach(btn => {
+                const element = document.getElementById(`btn-cat-${btn}`);
+                if (btn === category) {
+                    element.classList.replace('bg-white', 'bg-matcha-medium');
+                    element.classList.replace('text-matcha-dark', 'text-cream-light');
+                } else {
+                    element.classList.replace('bg-matcha-medium', 'bg-white');
+                    element.classList.replace('text-cream-light', 'text-matcha-dark');
+                }
+            });
+
+            // Toggle visibility of catalog items
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Add Product To Cart Array (No limits!)
+        function addToCart(id, name, price, imgUrl) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    imgUrl: imgUrl,
+                    qty: 1
+                });
+            }
+
+            // Visual feedback
+            showToast(`"${name}" berhasil dimasukkan ke keranjang.`);
+            renderCart();
+        }
+
+        // Show elegant custom snackbar/toast
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-matcha-dark text-cream-light text-sm font-semibold px-6 py-3.5 rounded-2xl shadow-2xl border border-gold flex items-center gap-2.5 transition-all opacity-0 scale-95 duration-300";
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-gold"></i> ${message}`;
+            
+            document.body.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'scale-95');
+            }, 50);
+
+            // Destroy toast after timeout
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Toggle Shopping Cart Drawer View
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // Change Item Quantity via buttons
+        function updateQty(id, change) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty += change;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+                renderCart();
+            }
+        }
+
+        // Set Item Quantity explicitly (Supports huge quantities typed by customer)
+        function setQty(id, value) {
+            const qty = parseInt(value);
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                if (isNaN(qty) || qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                } else {
+                    item.qty = qty;
+                }
+                renderCart();
+            }
+        }
+
+        // Render Cart Details in Slide panel and badge count
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalCountBadge = document.getElementById('cart-count');
+            const totalText = document.getElementById('cart-total-price');
+            const emptyMessage = document.getElementById('empty-cart-message');
+            
+            let totalAmount = 0;
+            let totalCount = 0;
+
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                emptyMessage.style.display = 'block';
+                container.appendChild(emptyMessage);
+                totalCountBadge.innerText = 0;
+                totalText.innerText = 'Rp 0';
+                syncCartToForm();
+                return;
+            }
+
+            emptyMessage.style.display = 'none';
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                totalAmount += subtotal;
+                totalCount += item.qty;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex items-center justify-between p-3.5 bg-cream-light rounded-xl border border-matcha-pale gap-3";
+                itemDiv.innerHTML = `
+                    <img src="${item.imgUrl}" alt="${item.name}" class="w-14 h-14 object-cover rounded-lg border border-matcha-pale shadow-sm">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-serif font-bold text-sm text-matcha-dark truncate">${item.name}</h4>
+                        <p class="text-xs text-gold font-bold">Rp ${item.price.toLocaleString('id-ID')}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 bg-white border border-matcha-pale text-matcha-dark rounded-full hover:bg-matcha-pale flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-minus text-xs"></i>
+                        </button>
+                        <!-- Dynamic numeric input with unlimited potential -->
+                        <input type="number" min="1" value="${item.qty}" onchange="setQty(${item.id}, this.value)" class="w-12 h-7 text-center border border-matcha-pale rounded-md text-xs font-bold bg-white focus:outline-none focus:ring-1 focus:ring-matcha-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                        <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 bg-white border border-matcha-pale text-matcha-dark rounded-full hover:bg-matcha-pale flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            });
+
+            totalCountBadge.innerText = totalCount;
+            totalText.innerText = `Rp ${totalAmount.toLocaleString('id-ID')}`;
+
+            syncCartToForm();
+        }
+
+        // Synchronize state data with main checkout form
+        function syncCartToForm() {
+            const parsedContainer = document.getElementById('parsed-cart-items');
+            const badgeCount = document.getElementById('cart-item-count-badge');
+            
+            if (cart.length === 0) {
+                parsedContainer.innerHTML = `<p class="text-sm text-matcha-dark/70 italic">Belum ada menu yang dipilih dari keranjang. Silakan isi daftar pesanan secara manual di bawah ini jika diinginkan.</p>`;
+                badgeCount.innerText = `0 Item Terpilih`;
+                return;
+            }
+
+            badgeCount.innerText = `${cart.length} Jenis Menu Terpilih`;
+            parsedContainer.innerHTML = '';
+
+            let totalFormatted = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                totalFormatted += subtotal;
+
+                const card = document.createElement('div');
+                card.className = "flex justify-between items-center text-sm p-2 bg-white rounded-lg border border-matcha-pale shadow-sm";
+                card.innerHTML = `
+                    <span class="font-semibold text-matcha-dark text-xs sm:text-sm">${item.name} <span class="text-gold">(x${item.qty})</span></span>
+                    <span class="text-matcha-medium font-bold text-xs sm:text-sm">Rp ${subtotal.toLocaleString('id-ID')}</span>
+                `;
+                parsedContainer.appendChild(card);
+            });
+
+            // Display overall total inside sync display
+            const totalCard = document.createElement('div');
+            totalCard.className = "flex justify-between items-center text-sm p-2.5 bg-matcha-pale/50 rounded-lg border-t-2 border-dashed border-matcha-medium/30 pt-3 mt-4";
+            totalCard.innerHTML = `
+                <span class="font-bold text-matcha-dark">Total Tagihan Estimasi:</span>
+                <span class="text-matcha-medium font-bold text-lg">Rp ${totalFormatted.toLocaleString('id-ID')}</span>
+            `;
+            parsedContainer.appendChild(totalCard);
+        }
+
+        // Cart Drawer Helper checkout button action
+        function checkoutToForm() {
+            toggleCart();
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Conditionally show address field if Delivery is selected
+        function handleDeliveryChange() {
+            const method = document.getElementById('deliveryMethod').value;
+            const addressBlock = document.getElementById('address-block');
+            const addressInput = document.getElementById('address');
+
+            if (method === 'delivery') {
+                addressBlock.classList.remove('hidden');
+                addressInput.setAttribute('required', 'true');
+            } else {
+                addressBlock.classList.add('hidden');
+                addressInput.removeAttribute('required');
+            }
+        }
+
+        // Main Submit Action: Validate and open whatsapp with custom formatted string query
+        function submitForm(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const igUsername = document.getElementById('igUsername').value.trim().replace(/^@/, ''); // Clean up leading "@"
+            const deliveryMethod = document.getElementById('deliveryMethod').value;
+            const address = document.getElementById('address').value.trim();
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const manualNote = document.getElementById('manualProducts').value.trim();
+
+            if (!fullName || !phoneNumber || !igUsername) {
+                return;
+            }
+
+            // Build Product List
+            let productListText = "";
+            let cartTotal = 0;
+
+            if (cart.length > 0) {
+                cart.forEach((item, index) => {
+                    const sub = item.price * item.qty;
+                    cartTotal += sub;
+                    productListText += `${index + 1}. *${item.name}* (x${item.qty}) - Rp ${sub.toLocaleString('id-ID')}\n`;
+                });
+            } else {
+                productListText += "_Menggunakan Catatan Manual/Kustom_\n";
+            }
+
+            // Formulate WhatsApp message text
+            let message = `*HALO LINMATCHA! SAYA INGIN MEMESAN*\n`;
+            message += `===============================\n\n`;
+            message += `*📋 DATA PEMESAN:*\n`;
+            message += `• *Nama Lengkap:* ${fullName}\n`;
+            message += `• *No. Handphone:* ${phoneNumber}\n`;
+            message += `• *Instagram:* @${igUsername}\n\n`;
+            
+            message += `*🛵 METODE PENGIRIMAN:*\n`;
+            if (deliveryMethod === 'delivery') {
+                message += `• *Pilihan:* Kirim ke Alamat (Delivery)\n`;
+                message += `• *Alamat Lengkap:* ${address}\n\n`;
+            } else {
+                message += `• *Pilihan:* Ambil Sendiri di Toko (Take the Product)\n`;
+                message += `• *Lokasi Toko:* Jl. Cipedes Hegar No.50\n\n`;
+            }
+
+            message += `*🍵 DETAIL MENU PESANAN:*\n`;
+            message += productListText;
+            
+            if (cartTotal > 0) {
+                message += `• *Total Estimasi:* *Rp ${cartTotal.toLocaleString('id-ID')}*\n`;
+            }
+            
+            if (manualNote) {
+                message += `• *Catatan Khusus:* _"${manualNote}"_\n`;
+            }
+            message += `\n`;
+
+            message += `*💳 METODE PEMBAYARAN:*\n`;
+            message += `• *Pilihan:* ${paymentMethod}\n`;
+            
+            if (paymentMethod !== 'Cash') {
+                message += `_(Mohon kirimkan bukti transfer setelah ini)_\n`;
+            }
+            
+            message += `\n===============================\n`;
+            message += `_Pesan dibuat otomatis dari Website LinMatcha._`;
+
+            // URL encode
+            const encodedText = encodeURIComponent(message);
+            const waUrl = `https://api.whatsapp.com/send?phone=${waAdminPhone}&text=${encodedText}`;
+
+            // Open WhatsApp in new tab
+            window.open(waUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
